@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>League Matches</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
+            text-align: center;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .match-card {
+            background: #e0f2e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .match-card a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #004d26;
+        }
+        .match-card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="leagueTitle">League Matches</h1>
+        <div id="matchesList"></div>
+    </div>
+
+    <script>
+        function getParameterByName(name) {
+            let urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        let leagueName = getParameterByName("league") || "Unknown League";
+        document.getElementById("leagueTitle").innerText = leagueName;
+
+        let leagueMatches = {
+            "ISR": [
+                { team1: "Maccabi Tel Aviv", team2: "Hapoel Haifa", time: "20:30" },
+                { team1: "Beitar Jerusalem", team2: "Hapoel Be'er Sheva", time: "22:00" }
+            ],
+            "POR": [
+                { team1: "FC Porto", team2: "AVS", time: "21:00" }
+            ]
+        };
+
+        let matches = leagueMatches[leagueName] || [];
+        document.getElementById("matchesList").innerHTML = matches.map(match => `
+            <div class="match-card">
+                <a href="analysis.html?team1=${match.team1}&team2=${match.team2}">
+                    ${match.team1} vs ${match.team2} | ${match.time}
+                </a>
+            </div>
+        `).join("");
+    </script>
+
+</body>
+</html>

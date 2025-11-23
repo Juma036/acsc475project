@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's Predictions</title>
+ <link rel="icon" type="image/png" href="logo1.jpg"> 
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f0f4f0;
+    }
+
+    .top-section {
+        background: white;
+        padding: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .predictions-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        border-left: 6px solid #006b37;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        color: white;
+        background: #006b37;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .teams {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .odd {
+        margin-top: 5px;
+        font-size: 14px;
+        color: #222;
+    }
+
+    .prob {
+        margin-top: 8px;
+        background: #e6f7e6;
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        color: #008000;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="top-section">
+    Today's Free Games - <span id="dateLabel"></span>
+</div>
+
+<div class="predictions-container" id="gamesList">
+    
+</div>
+
+<script>
+   
+    const games = [
+        {
+            league: "ENG",
+            time: "23:00",
+            home: "Manchester utd",
+            away: "Everton",
+            pick: "Home (1) | 1.41",
+            prob: "70.92%"
+        },
+        {
+            league: "ITA",
+            time: "20:30",
+            home: "Torino",
+            away: "Como",
+            pick: "Away (2) | 2.13",
+            prob: "38.56%"
+        },
+        {
+            league: "ITA",
+            time: "22:45",
+            home: "Sassuolo",
+            away: "Pisa",
+            pick: "Away (2) | 1.99",
+            prob: "45.11%"
+        },
+         {
+            league: "ESP",
+            time: "23:00",
+            home: "Espanyol",
+            away: "Sevilla",
+            pick: "Away (2) | 2.25",
+            prob: "40.02%"
+        }
+    ];
+
+    function loadPage() {
+        const date = new Date();
+        document.getElementById("dateLabel").innerText =
+            date.toISOString().split('T')[0];
+
+        let html = "";
+        games.forEach(g => {
+            html += `
+                <div class="card">
+                    <div class="card-header">
+                        <span>${g.league}</span>
+                        <span>| ${g.time} | 1xBit</span>
+                    </div>
+                    <div class="teams">${g.home} <br> ${g.away}</div>
+                    <div class="odd">${g.pick}</div>
+                    <div class="prob">Prob%: ${g.prob}</div>
+                </div>
+            `;
+        });
+
+        document.getElementById("gamesList").innerHTML = html;
+    }
+
+    loadPage();
+</script>
+
+</body>
+</html>
